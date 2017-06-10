@@ -16,7 +16,7 @@ The Cycle engine renderer works based on command buffers and a gpu vertex cache.
 		    short material_index;
 		    short draw_flags;
 	    };		
-    }command_buffer_t;
+    }command_buffer_t; (64 bytes wide)
 
 Command buffers contain all necessary information to draw an object in its correct position and orientation with the right material. 
 
@@ -42,3 +42,30 @@ The index of the material to be used to render that object.
 A bit-mask with flags used to draw that object.
 
 
+### Render Queues:
+
+    typedef struct
+    {
+	    int queue_size;
+	    int count;
+	    int *entity_indexes;
+	    command_buffer_t *base;
+	    command_buffer_t *command_buffers;
+    }render_queue; 
+
+Command buffers are put in a queue to be processed by the renderer. This queue is filled by the scenegraph after it determines which objects are visible.
+
+ - queue_size (int):
+The alloc'd size of the queue.
+
+ - count (int):
+How many command buffers are inside this queue.
+
+ - entity_indexes (int*):
+Indexes of the objects that are inside this queue. Used for efficient data access by scenegraph_GetAffectingLights to determine which lights interact with each translucent objects.
+
+ - base (command_buffer_t *):
+Base address for the queue.
+
+ - command_buffers (command_buffer_t *):
+Address aligned to the size of the command_buffer_t struct, for efficient data access.
