@@ -18,7 +18,7 @@ The Cycle engine renderer works based on command buffers and a gpu vertex cache.
 	    };		
     }command_buffer_t; (64 bytes wide)
 
-Command buffers contain all necessary information to draw an object in its correct position and orientation with the right material. 
+Command buffers contain all necessary information to draw an object in its correct position and orientation with the right material. A command_buffer_t is 64 bytes wide.
 
  - model_view_matrix (mat4_t):
 Is the modelviewmatrix necessary to draw the object in its proper place in space.
