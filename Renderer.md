@@ -1,0 +1,1 @@
+The renderer is one of the most developed and optmized parts of the engine so far. It works completely based on command buffers and gpu vertex buffers.
